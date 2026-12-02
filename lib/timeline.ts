@@ -20,11 +20,24 @@ export const SUPPORTED_TIMEZONES: Array<{ value: string; label: string }> = [
   { value: "Australia/Sydney", label: "Australia/Sydney (AEST/AEDT)" },
 ];
 
-export const HACKATHON_WINDOW_PRESETS: Array<{
+export interface HackathonWindowPreset {
   id: string;
   label: string;
-  hours: number;
-}> = [
+  hours?: number;
+  fixedWindow?: HackathonWindow;
+}
+
+export const HACKATHON_WINDOW_PRESETS: HackathonWindowPreset[] = [
+  {
+    id: "launchpad-hacks-2026",
+    label: "LaunchPad Hacks 2026",
+    fixedWindow: {
+      presetName: "LaunchPad Hacks 2026",
+      startLocal: "2026-10-16T00:00",
+      endLocal: "2026-12-04T17:00",
+      timezone: "America/New_York",
+    },
+  },
   { id: "sprint-36h", label: "36h Build Sprint", hours: 36 },
   { id: "weekend-48h", label: "48h Weekend Sprint", hours: 48 },
   { id: "overnight-24h", label: "24h Sprint", hours: 24 },

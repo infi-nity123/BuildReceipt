@@ -6,6 +6,7 @@ import { parseGitLogText } from "@/lib/parsers";
 import {
   HACKATHON_WINDOW_PRESETS,
   SUPPORTED_TIMEZONES,
+  type HackathonWindowPreset,
   utcMsToZonedLocalInput,
   zonedLocalToUtcMs,
 } from "@/lib/timeline";
@@ -168,11 +169,15 @@ export function SourceAndWindowPanel({
     }
   };
 
-  const applyWindowDurationPreset = (
-    presetLabel: string,
-    hours: number,
+  const applyWindowPreset = (
+    preset: HackathonWindowPreset,
     fallbackNowMs: number
   ) => {
+    if (preset.fixedWindow) {
+      onWindowChange({ ...preset.fixedWindow });
+      return;
+    }
+    const hours = preset.hours ?? 36;
     const anchorMs =
       latestCommitUtc && !Number.isNaN(Date.parse(latestCommitUtc))
         ? Date.parse(latestCommitUtc)
@@ -180,7 +185,7 @@ export function SourceAndWindowPanel({
     const startMs = anchorMs - hours * 60 * 60 * 1000;
     onWindowChange({
       ...windowConfig,
-      presetName: presetLabel,
+      presetName: preset.label,
       startLocal: utcMsToZonedLocalInput(startMs, windowConfig.timezone),
       endLocal: utcMsToZonedLocalInput(anchorMs, windowConfig.timezone),
     });
@@ -611,16 +616,24 @@ export function SourceAndWindowPanel({
           </div>
 
           <div className="mt-2.5 flex flex-wrap gap-1.5">
-            {HACKATHON_WINDOW_PRESETS.map((p) => (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => applyWindowDurationPreset(p.label, p.hours, Date.now())}
-                className="rounded border border-rule bg-sheet px-2 py-0.5 text-[11px] text-ink-muted transition-colors duration-150 hover:border-blueprint hover:text-blueprint"
-              >
-                {p.label}
-              </button>
-            ))}
+            {HACKATHON_WINDOW_PRESETS.map((p) => {
+              const isSelected =
+                windowConfig.presetName === (p.fixedWindow?.presetName ?? p.label);
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => applyWindowPreset(p, Date.now())}
+                  className={`rounded border px-2 py-0.5 text-[11px] transition-colors duration-150 ${
+                    isSelected
+                      ? "border-blueprint bg-blueprint-soft/70 font-medium text-blueprint"
+                      : "border-rule bg-sheet text-ink-muted hover:border-blueprint hover:text-blueprint"
+                  }`}
+                >
+                  {p.label}
+                </button>
+              );
+            })}
           </div>
 
           <div className="mt-3 border-t border-rule pt-2.5 font-mono text-[10px] text-ink-muted tabular-nums">
