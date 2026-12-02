@@ -98,9 +98,9 @@ export function ReceiptVerifierView({
           isDragOver ? "ring-2 ring-blueprint" : ""
         }`}
       >
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rule px-5 py-4">
-          <div>
-            <h1 className="text-lg font-semibold text-ink">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rule px-4 py-3.5 sm:px-5 sm:py-4">
+          <div className="min-w-0">
+            <h1 className="text-base font-semibold text-ink sm:text-lg">
               Client-Side Receipt Integrity Verifier
             </h1>
             <p className="mt-0.5 text-xs text-ink-muted">
@@ -144,8 +144,8 @@ export function ReceiptVerifierView({
 
         <div className="grid divide-y divide-rule lg:grid-cols-2 lg:divide-x lg:divide-y-0">
           {/* JSON Input Column */}
-          <div className="p-5">
-            <div className="flex items-center justify-between">
+          <div className="min-w-0 p-4 sm:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-1">
               <label
                 htmlFor="verifier-json-input"
                 className="block text-xs font-semibold text-ink"
@@ -158,16 +158,16 @@ export function ReceiptVerifierView({
             </div>
             <textarea
               id="verifier-json-input"
-              rows={18}
+              rows={12}
               value={jsonInput}
               onChange={(e) => setJsonInput(e.target.value)}
               placeholder="Paste exported build-receipt.json here or drop a .json file..."
-              className="mt-2 w-full rounded-md border border-rule bg-paper p-3 font-mono text-[11px] leading-relaxed text-ink"
+              className="mt-2 w-full rounded-md border border-rule bg-paper p-3 font-mono text-[11px] leading-relaxed text-ink lg:min-h-[340px]"
             />
           </div>
 
           {/* Verification & Audit Breakdown Column */}
-          <div className="bg-paper/35 p-5">
+          <div className="min-w-0 bg-paper/35 p-4 sm:p-5">
             <div className="text-xs font-semibold text-ink">
               Verification Result &amp; Audit Summary
             </div>

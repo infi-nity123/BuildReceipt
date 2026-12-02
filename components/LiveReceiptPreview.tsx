@@ -96,9 +96,9 @@ export function LiveReceiptPreview({
       <div className="overflow-hidden rounded-lg border border-rule-strong bg-sheet shadow-sm">
         {/* Ticket Stamp Header */}
         <div className="bg-ticket px-4 py-3.5 text-white">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <ReceiptIcon className="h-4 w-4 text-blueprint-soft" />
+              <ReceiptIcon className="h-4 w-4 shrink-0 text-blueprint-soft" />
               <span className="font-mono text-xs font-semibold tracking-tight">
                 BUILD RECEIPT MANIFEST
               </span>
@@ -106,7 +106,7 @@ export function LiveReceiptPreview({
             <button
               type="button"
               onClick={onRefreshTimestamp}
-              className="rounded border border-white/20 px-2 py-0.5 font-mono text-[10px] text-ticket-muted transition-colors duration-150 hover:border-white/40 hover:text-white"
+              className="shrink-0 rounded border border-white/20 px-2 py-0.5 font-mono text-[10px] text-ticket-muted transition-colors duration-150 hover:border-white/40 hover:text-white"
               title="Re-stamp UTC generation timestamp"
             >
               Re-stamp UTC
@@ -165,7 +165,7 @@ export function LiveReceiptPreview({
                 type="button"
                 aria-selected={activeTab === tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`rounded px-2 py-1 text-[11px] font-medium transition-colors duration-150 ${
+                className={`rounded px-1.5 py-1.5 text-center text-[11px] font-medium leading-tight transition-colors duration-150 sm:px-2 sm:py-1 ${
                   activeTab === tab.id
                     ? "bg-sheet text-ink shadow-xs"
                     : "text-ink-muted hover:text-ink"
@@ -178,7 +178,7 @@ export function LiveReceiptPreview({
         </div>
 
         {/* Tab Body */}
-        <div className="max-h-[470px] overflow-y-auto p-4">
+        <div className="max-h-[60vh] overflow-y-auto p-4 lg:max-h-[470px]">
           {activeTab === "ticket" && (
             <div className="divide-y divide-dashed divide-rule font-mono text-xs">
               <div className="pb-2.5">

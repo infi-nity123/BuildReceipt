@@ -217,7 +217,7 @@ export function SourceAndWindowPanel({
             <div
               role="tablist"
               aria-label="Input source mode"
-              className="flex items-center rounded-md border border-rule bg-sheet-muted p-0.5"
+              className="grid w-full grid-cols-3 items-center rounded-md border border-rule bg-sheet-muted p-0.5 sm:flex sm:w-auto"
             >
               {(
                 [
@@ -232,7 +232,7 @@ export function SourceAndWindowPanel({
                   type="button"
                   aria-selected={sourceTab === tab.id}
                   onClick={() => setSourceTab(tab.id)}
-                  className={`rounded px-2.5 py-1 text-xs font-medium transition-colors duration-150 ${
+                  className={`rounded px-2 py-1.5 text-center text-[11px] font-medium leading-tight transition-colors duration-150 sm:px-2.5 sm:py-1 sm:text-xs ${
                     sourceTab === tab.id
                       ? "bg-sheet text-ink shadow-xs"
                       : "text-ink-muted hover:text-ink"

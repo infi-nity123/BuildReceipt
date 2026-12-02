@@ -112,13 +112,13 @@ export function TimelineProvenanceCard({
       ) : (
         <>
           {/* Flush Summary Metrics Strip */}
-          <div className="grid grid-cols-3 divide-x divide-rule border-y border-rule bg-paper/60">
-            <div className="px-4 py-2.5 sm:px-5">
+          <div className="grid grid-cols-1 divide-y divide-rule border-y border-rule bg-paper/60 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            <div className="flex items-center justify-between gap-2 px-4 py-2 sm:block sm:px-5 sm:py-2.5">
               <div className="text-[11px] font-medium text-ink-muted">
                 In-Window Build
               </div>
-              <div className="mt-0.5 flex items-baseline gap-1.5 tabular-nums">
-                <span className="font-mono text-lg font-bold text-verified">
+              <div className="flex items-baseline gap-1.5 tabular-nums sm:mt-0.5">
+                <span className="font-mono text-base font-bold text-verified sm:text-lg">
                   {timeline.inWindowCount}
                 </span>
                 <span className="font-mono text-xs text-verified">
@@ -126,12 +126,12 @@ export function TimelineProvenanceCard({
                 </span>
               </div>
             </div>
-            <div className="px-4 py-2.5 sm:px-5">
+            <div className="flex items-center justify-between gap-2 px-4 py-2 sm:block sm:px-5 sm:py-2.5">
               <div className="text-[11px] font-medium text-ink-muted">
                 Pre-Existing
               </div>
-              <div className="mt-0.5 flex items-baseline gap-1.5 tabular-nums">
-                <span className="font-mono text-lg font-bold text-caution">
+              <div className="flex items-baseline gap-1.5 tabular-nums sm:mt-0.5">
+                <span className="font-mono text-base font-bold text-caution sm:text-lg">
                   {timeline.preExistingCount}
                 </span>
                 <span className="font-mono text-xs text-caution">
@@ -139,12 +139,12 @@ export function TimelineProvenanceCard({
                 </span>
               </div>
             </div>
-            <div className="px-4 py-2.5 sm:px-5">
+            <div className="flex items-center justify-between gap-2 px-4 py-2 sm:block sm:px-5 sm:py-2.5">
               <div className="text-[11px] font-medium text-ink-muted">
                 Post-Window
               </div>
-              <div className="mt-0.5 flex items-baseline gap-1.5 tabular-nums">
-                <span className="font-mono text-lg font-bold text-danger">
+              <div className="flex items-baseline gap-1.5 tabular-nums sm:mt-0.5">
+                <span className="font-mono text-base font-bold text-danger sm:text-lg">
                   {timeline.postWindowCount}
                 </span>
                 <span className="font-mono text-xs text-danger">
@@ -213,7 +213,7 @@ export function TimelineProvenanceCard({
                       )}
                     </span>
                   ) : (
-                    "Hover or focus a bucket to inspect breakdown (12 intervals)"
+                    "Tap, hover, or focus a bucket to inspect breakdown (12 intervals)"
                   )}
                 </span>
               </div>
@@ -238,6 +238,11 @@ export function TimelineProvenanceCard({
                     <button
                       key={bucket.index}
                       type="button"
+                      onClick={() =>
+                        setHoveredBucketIndex((prev) =>
+                          prev === bucket.index ? null : bucket.index
+                        )
+                      }
                       onMouseEnter={() => setHoveredBucketIndex(bucket.index)}
                       onFocus={() => setHoveredBucketIndex(bucket.index)}
                       onBlur={() => setHoveredBucketIndex(null)}
@@ -271,14 +276,14 @@ export function TimelineProvenanceCard({
 
           {/* Flush Boundary Commits Bar */}
           <div className="grid grid-cols-1 divide-y divide-rule border-b border-rule bg-paper/40 sm:grid-cols-2 sm:divide-x sm:divide-y-0">
-            <div className="px-4 py-2.5 text-xs sm:px-5">
+            <div className="min-w-0 px-4 py-2.5 text-xs sm:px-5">
               <div className="text-[11px] font-medium text-ink-muted">
                 First In-Window Commit
               </div>
               {timeline.earliestInWindowCommit ? (
                 <div className="mt-1">
-                  <div className="flex items-center gap-1.5">
-                    <code className="rounded bg-sheet-muted px-1.5 py-0.5 font-mono text-[11px] font-semibold text-ink">
+                  <div className="flex min-w-0 items-center gap-1.5">
+                    <code className="shrink-0 rounded bg-sheet-muted px-1.5 py-0.5 font-mono text-[11px] font-semibold text-ink">
                       {timeline.earliestInWindowCommit.shortSha}
                     </code>
                     <span className="truncate font-medium text-ink">
@@ -296,14 +301,14 @@ export function TimelineProvenanceCard({
               )}
             </div>
 
-            <div className="px-4 py-2.5 text-xs sm:px-5">
+            <div className="min-w-0 px-4 py-2.5 text-xs sm:px-5">
               <div className="text-[11px] font-medium text-ink-muted">
                 Latest In-Window Commit
               </div>
               {timeline.latestInWindowCommit ? (
                 <div className="mt-1">
-                  <div className="flex items-center gap-1.5">
-                    <code className="rounded bg-sheet-muted px-1.5 py-0.5 font-mono text-[11px] font-semibold text-ink">
+                  <div className="flex min-w-0 items-center gap-1.5">
+                    <code className="shrink-0 rounded bg-sheet-muted px-1.5 py-0.5 font-mono text-[11px] font-semibold text-ink">
                       {timeline.latestInWindowCommit.shortSha}
                     </code>
                     <span className="truncate font-medium text-ink">
@@ -392,8 +397,8 @@ export function TimelineProvenanceCard({
                 No commits match the current filter criteria.
               </div>
             ) : (
-              <div className="max-h-64 overflow-y-auto">
-                <table className="w-full border-collapse text-left text-xs">
+              <div className="max-h-64 overflow-auto">
+                <table className="w-full min-w-[520px] border-collapse text-left text-xs">
                   <thead className="sticky top-0 border-b border-rule bg-sheet-muted text-[11px] text-ink-muted">
                     <tr>
                       <th className="px-4 py-2 font-medium sm:px-5">SHA</th>
@@ -410,7 +415,7 @@ export function TimelineProvenanceCard({
                   <tbody className="divide-y divide-rule bg-sheet">
                     {filteredCommits.map((c) => (
                       <tr key={c.sha} className="hover:bg-paper/70">
-                        <td className="px-4 py-2 font-mono text-[11px] text-ink tabular-nums sm:px-5">
+                        <td className="whitespace-nowrap px-4 py-2 font-mono text-[11px] text-ink tabular-nums sm:px-5">
                           {c.url ? (
                             <a
                               href={c.url}
@@ -427,7 +432,7 @@ export function TimelineProvenanceCard({
                         <td className="whitespace-nowrap px-3 py-2">
                           {statusBadge(c.classification)}
                         </td>
-                        <td className="max-w-[240px] truncate px-3 py-2 text-ink">
+                        <td className="max-w-[180px] truncate px-3 py-2 text-ink sm:max-w-[240px]">
                           {c.message}
                         </td>
                         <td className="hidden px-3 py-2 text-ink-muted sm:table-cell">

@@ -69,21 +69,21 @@ export function HeaderBar({
 
   return (
     <header className="sticky top-0 z-30 border-b border-rule bg-sheet/95 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-        <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-ink bg-ink text-sheet">
-            <ReceiptIcon className="h-5 w-5" />
+      <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2.5 px-4 py-2.5 sm:gap-3 sm:px-6 sm:py-3">
+        <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:flex-initial sm:gap-3">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-ink bg-ink text-sheet sm:h-9 sm:w-9">
+            <ReceiptIcon className="h-4 w-4 sm:h-5 sm:w-5" />
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="text-base font-bold tracking-tight text-ink">
+              <span className="truncate text-base font-bold tracking-tight text-ink">
                 BuildReceipt
               </span>
-              <span className="rounded border border-rule bg-sheet-muted px-1.5 py-0.5 font-mono text-[11px] font-medium text-ink-muted">
+              <span className="shrink-0 rounded border border-rule bg-sheet-muted px-1.5 py-0.5 font-mono text-[11px] font-medium text-ink-muted">
                 v1.0
               </span>
             </div>
-            <p className="truncate text-xs text-ink-muted">
+            <p className="hidden truncate text-xs text-ink-muted sm:block">
               Software provenance, dependency attribution &amp; cryptographic build manifests
             </p>
           </div>
@@ -91,7 +91,7 @@ export function HeaderBar({
 
         <nav
           aria-label="Primary navigation"
-          className="flex items-center rounded-md border border-rule bg-sheet-muted p-0.5"
+          className="order-3 grid w-full grid-cols-2 items-center rounded-md border border-rule bg-sheet-muted p-0.5 sm:order-none sm:flex sm:w-auto"
         >
           {(
             [
@@ -106,7 +106,7 @@ export function HeaderBar({
                 type="button"
                 aria-current={selected ? "page" : undefined}
                 onClick={() => onChangeView(item.id)}
-                className={`rounded px-3 py-1.5 text-xs font-medium transition-colors duration-150 ${
+                className={`rounded px-3 py-1.5 text-center text-xs font-medium transition-colors duration-150 ${
                   selected
                     ? "bg-sheet text-ink shadow-xs"
                     : "text-ink-muted hover:text-ink"
@@ -118,13 +118,13 @@ export function HeaderBar({
           })}
         </nav>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex shrink-0 flex-wrap items-center gap-2">
           <div
-            className="hidden items-center gap-2 rounded-md border border-rule bg-paper px-2.5 py-1.5 text-xs sm:flex"
+            className="flex items-center gap-1.5 rounded-md border border-rule bg-paper px-2 py-1 text-xs sm:gap-2 sm:px-2.5 sm:py-1.5"
             title="GitHub REST API budget telemetry"
           >
             <span
-              className={`h-2 w-2 rounded-full ${
+              className={`h-2 w-2 shrink-0 rounded-full ${
                 sourceType === "local"
                   ? "bg-verified"
                   : telemetry.cacheHit
@@ -140,17 +140,17 @@ export function HeaderBar({
                 : `${telemetry.apiCallsMade}/${telemetry.maxBudgetCalls} API calls`}
             </span>
             {sourceType === "github" && telemetry.cacheHit && (
-              <span className="rounded bg-blueprint-soft px-1.5 py-0.5 font-mono text-[10px] font-semibold text-blueprint">
+              <span className="hidden rounded bg-blueprint-soft px-1.5 py-0.5 font-mono text-[10px] font-semibold text-blueprint sm:inline">
                 ETag 304
               </span>
             )}
             {sourceType === "github" && telemetry.rawFilesOffloaded > 0 && (
-              <span className="font-mono text-[11px] text-ink-muted tabular-nums">
+              <span className="hidden font-mono text-[11px] text-ink-muted tabular-nums sm:inline">
                 +{telemetry.rawFilesOffloaded} raw
               </span>
             )}
             {sourceType === "github" && telemetry.rateLimitRemaining !== null && (
-              <span className="border-l border-rule pl-2 font-mono text-[11px] text-ink-muted tabular-nums">
+              <span className="hidden border-l border-rule pl-2 font-mono text-[11px] text-ink-muted tabular-nums md:inline">
                 {telemetry.rateLimitRemaining}/{telemetry.rateLimitLimit ?? 60} left
               </span>
             )}
@@ -177,7 +177,7 @@ export function HeaderBar({
               <div
                 role="dialog"
                 aria-label="Saved workspace drafts"
-                className="absolute right-0 mt-1.5 w-[calc(100vw-2rem)] max-w-80 rounded-md border border-rule-strong bg-sheet p-2 shadow-lg"
+                className="fixed inset-x-4 top-16 z-40 rounded-md border border-rule-strong bg-sheet p-2 shadow-lg sm:absolute sm:inset-x-auto sm:right-0 sm:top-auto sm:mt-1.5 sm:w-80"
               >
                 <div className="flex items-center justify-between border-b border-rule px-2 pb-2">
                   <span className="text-xs font-semibold text-ink">
