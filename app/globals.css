@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-paper: #F3F4F6;
+  --color-sheet: #FFFFFF;
+  --color-sheet-muted: #EBEEF2;
+  --color-ink: #0F172A;
+  --color-ink-muted: #475569;
+  --color-rule: #CBD5E1;
+  --color-rule-strong: #94A3B8;
+  --color-blueprint: #1D4ED8;
+  --color-blueprint-soft: #EFF6FF;
+  --color-verified: #047857;
+  --color-verified-soft: #ECFDF5;
+  --color-caution: #B45309;
+  --color-caution-soft: #FFFBEB;
+  --color-danger: #B91C1C;
+  --color-danger-soft: #FEF2F2;
+  --color-ticket: #0F172A;
+  --color-ticket-muted: #94A3B8;
+
+  --font-sans: "Inter", "Segoe UI", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: var(--font-mono);
+  }
+
+  input,
+  textarea,
+  select {
+    caret-color: var(--color-blueprint);
+  }
+
+  a {
+    text-underline-offset: 3px;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  a[href],
+  select,
+  input[type="checkbox"],
+  input[type="radio"] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-blueprint);
+    outline-offset: 2px;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-rule-strong) var(--color-paper);
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-paper);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--color-rule-strong);
+    border-radius: 9999px;
+    border: 2px solid var(--color-paper);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-ink-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+.surface-panel {
+  background: var(--color-sheet);
+  border: 1px solid var(--color-rule);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.paper-ledger-bg {
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.025) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.receipt-perforation {
+  background-image: radial-gradient(circle at 6px 0px, var(--color-paper) 4px, transparent 4.5px);
+  background-size: 12px 6px;
+  background-repeat: repeat-x;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
